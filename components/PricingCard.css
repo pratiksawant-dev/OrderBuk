@@ -1,0 +1,105 @@
+.pricing-card {
+  padding: 3rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--card-bg);
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pricing-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+  border-color: rgba(234, 21, 39, 0.2);
+}
+
+.pricing-card.highlight {
+  border: 2px solid var(--primary);
+  box-shadow: 0 20px 50px -15px rgba(234, 21, 39, 0.15);
+  transform: scale(1.02);
+}
+
+.pricing-card.highlight:hover {
+  transform: scale(1.02) translateY(-8px);
+  box-shadow: 0 30px 60px -15px rgba(234, 21, 39, 0.25);
+}
+
+.pricing-badge {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #FF2A3C 0%, #EA1527 100%);
+  color: white;
+  padding: 0.4rem 1.5rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(234, 21, 39, 0.3);
+}
+
+.pricing-title {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.pricing-price {
+  font-size: 3rem;
+  font-weight: 800;
+  font-family: var(--font-sora), sans-serif;
+  margin-bottom: 2rem;
+  color: var(--foreground);
+  letter-spacing: -1.5px;
+}
+
+.pricing-features {
+  list-style: none;
+  margin-bottom: 2.5rem;
+  flex-grow: 1;
+}
+
+.pricing-features li {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.pricing-check {
+  color: white;
+  font-weight: bold;
+  background: var(--primary);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+.pricing-btn {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .pricing-card {
+    padding: 2.5rem;
+  }
+  .pricing-card.highlight {
+    transform: none;
+  }
+  .pricing-card.highlight:hover {
+    transform: translateY(-4px);
+  }
+}

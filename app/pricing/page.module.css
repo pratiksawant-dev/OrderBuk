@@ -1,0 +1,68 @@
+.pricingHero {
+  padding: 0 0 8rem;
+  text-align: center;
+  background: var(--surface);
+  color: var(--foreground);
+  position: relative;
+  overflow: hidden;
+}
+
+.pricingHero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.05) 0%, transparent 60%);
+  z-index: 0;
+}
+
+.title {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: -1.5px;
+  position: relative;
+  z-index: 1;
+  font-weight: 800;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  color: var(--text-body);
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.freeTrialBanner {
+  background: rgba(225, 29, 72, 0.05);
+  color: var(--primary);
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  display: inline-block;
+  margin-top: 2.5rem;
+  font-weight: 600;
+  border: 1px solid rgba(225, 29, 72, 0.15);
+  position: relative;
+  z-index: 1;
+}
+
+.pricingGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+  padding: 6rem 0;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .pricingHero { padding: 8rem 0 4rem; }
+  .title { font-size: 2.5rem; }
+  .pricingGrid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 4rem 0;
+  }
+}
