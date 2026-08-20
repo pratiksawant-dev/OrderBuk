@@ -1,5 +1,5 @@
 .contactHero {
-  padding: 0 0 6rem;
+  padding: 7.5rem 0 3.5rem;
   text-align: center;
   background: var(--surface);
   color: var(--foreground);
@@ -14,7 +14,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.05) 0%, transparent 60%);
+  background: radial-gradient(circle at 50% 0%, rgba(234, 21, 39, 0.05) 0%, transparent 60%);
   z-index: 0;
 }
 
@@ -25,109 +25,166 @@
   position: relative;
   z-index: 1;
   font-weight: 800;
+  color: #111827;
 }
 
 .subtitle {
   font-size: 1.35rem;
-  color: var(--text-body);
+  color: #6B7280;
   max-width: 600px;
   margin: 0 auto;
   position: relative;
   z-index: 1;
+  line-height: 1.6;
 }
 
 .contactLayout {
   display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 5rem;
-  padding: 6rem 0;
-  align-items: center;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  padding: 4rem 0;
+  align-items: stretch;
 }
 
 .formCard {
-  padding: 4rem;
+  background: #ffffff;
+  padding: 3.5rem;
+  border-radius: 24px;
+  border: 1px solid rgba(229, 231, 235, 0.8);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.02);
 }
 
 .formTitle {
-  font-size: 2.5rem;
+  font-size: 2rem;
   margin-bottom: 2rem;
-  letter-spacing: -1px;
   font-weight: 700;
+  color: #111827;
+  letter-spacing: -0.5px;
 }
 
 .formGroup {
   margin-bottom: 1.5rem;
 }
 
-.formLabel {
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.formGroup label {
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 600;
-  color: var(--foreground);
+  color: #374151;
+  font-size: 0.95rem;
 }
 
 .formInput,
 .formSelect {
   width: 100%;
-  padding: 1.25rem;
-  border: 1px solid var(--border);
+  padding: 1rem 1.25rem;
+  border: 1px solid #D1D5DB;
   border-radius: 12px;
-  background: var(--background);
-  color: var(--foreground);
+  background: #F9FAFB;
+  color: #111827;
   font-family: inherit;
   font-size: 1rem;
   transition: all 0.2s ease;
-  box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.02);
 }
 
 .formInput:focus,
 .formSelect:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.1);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(234, 21, 39, 0.1);
 }
 
 .submitBtn {
   width: 100%;
-  padding: 1.25rem;
-  font-size: 1.15rem;
+  padding: 1.15rem;
+  font-size: 1.1rem;
   margin-top: 1rem;
 }
 
-.contactInfo {
+.imageSection {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 2rem;
 }
 
-.infoCard {
-  padding: 3rem;
-}
-
-.infoTitle {
-  font-size: 1rem;
-  margin-bottom: 0.75rem;
-  color: var(--text-body);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 700;
-}
-
-.infoDetail {
-  font-size: 1.75rem;
-  font-weight: 700;
+.imagePlaceholder {
+  width: 100%;
+  height: 350px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #FFF0F1 0%, #FEE2E2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: var(--primary);
-  letter-spacing: -0.5px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  border: 2px dashed rgba(234, 21, 39, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.infoCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.infoBlock {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 20px;
+  border: 1px solid rgba(229, 231, 235, 0.8);
+}
+
+.infoBlock h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #111827;
+}
+
+.infoBlock p {
+  color: #6B7280;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.infoBlock a {
+  display: block;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.successMessage {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.successIcon {
+  font-size: 4rem;
+  color: #10B981;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 900px) {
+  .contactLayout {
+    grid-template-columns: 1fr;
+  }
+  .formRow {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 768px) {
   .contactHero { padding: 8rem 0 4rem; }
   .title { font-size: 3rem; }
-  .contactLayout {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
-  .formCard, .infoCard {
-    padding: 2.5rem 1.5rem;
-  }
+  .formCard { padding: 2.5rem 1.5rem; }
+  .infoCards { grid-template-columns: 1fr; }
 }

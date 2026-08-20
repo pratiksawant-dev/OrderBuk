@@ -1,9 +1,10 @@
 .footer {
-  background-color: #050505;
-  color: var(--foreground);
+  background-color: #0A0A0A;
+  color: #F3F4F6;
   padding: 6rem 0 2rem;
   margin-top: 4rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid #1F2937;
+  font-family: var(--font-sora), sans-serif;
 }
 
 .footer-container {
@@ -31,7 +32,7 @@
 }
 
 .footer-desc {
-  color: var(--text-muted);
+  color: #9CA3AF;
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -40,26 +41,27 @@
   font-size: 1rem;
   font-weight: 700;
   margin-bottom: 0.75rem;
-  color: var(--foreground);
+  color: #FFFFFF;
   letter-spacing: 0.5px;
+  text-transform: uppercase;
 }
 
 .footer-col a {
-  color: var(--text-muted);
+  color: #9CA3AF;
   transition: color 0.2s ease;
   font-size: 0.95rem;
 }
 
 .footer-col a:hover {
-  color: white;
+  color: #FFFFFF;
 }
 
 .footer-bottom {
   margin-top: 5rem;
   padding-top: 2.5rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid #1F2937;
   text-align: left;
-  color: var(--text-muted);
+  color: #6B7280;
   font-size: 0.9rem;
 }
 

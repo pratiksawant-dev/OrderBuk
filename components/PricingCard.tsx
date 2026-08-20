@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Check } from 'lucide-react';
 import './PricingCard.css';
 
 interface PricingCardProps {
@@ -18,7 +19,8 @@ export default function PricingCard({ title, price, features, highlight, delay =
       <ul className="pricing-features">
         {features.map((feature, idx) => (
           <li key={idx}>
-            <span className="pricing-check">✓</span> {feature}
+            <span className="pricing-check"><Check size={14} strokeWidth={4} /></span> 
+            <span className="pricing-text">{feature}</span>
           </li>
         ))}
       </ul>

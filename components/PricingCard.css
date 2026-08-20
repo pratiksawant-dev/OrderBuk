@@ -66,26 +66,32 @@
 }
 
 .pricing-features li {
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-size: 1rem;
-  color: var(--text-muted);
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.pricing-text {
+  font-size: 1.05rem;
+  color: var(--foreground);
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .pricing-check {
   color: white;
   font-weight: bold;
   background: var(--primary);
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  font-size: 0.7rem;
   flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(234, 21, 39, 0.2);
+  margin-top: 2px;
 }
 
 .pricing-btn {

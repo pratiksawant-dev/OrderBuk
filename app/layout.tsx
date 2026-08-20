@@ -32,6 +32,8 @@ export const metadata: Metadata = {
   }
 };
 
+import DemoPopup from '@/components/DemoPopup';
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -41,6 +43,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.variable} ${sora.variable}`}>
         {children}
+        <DemoPopup />
       </body>
     </html>
   );

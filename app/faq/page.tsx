@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import CTABanner from '@/components/CTABanner';
 import styles from './page.module.css';
 
 export default function FAQ() {
@@ -67,37 +67,58 @@ export default function FAQ() {
         </section>
 
         <section className="container" style={{ marginBottom: '8rem' }}>
-          <div className={styles.faqContainer}>
-            {faqs.map((faq, index) => (
-              <div 
-                key={index} 
-                className={`${styles.faqItem} fade-up`}
-                style={{ animationDelay: `${200 + (index * 50)}ms` }}
-              >
-                <button 
-                  className={styles.faqQuestion} 
-                  onClick={() => toggleAccordion(index)}
-                >
-                  {faq.question}
-                  <span className={styles.faqIcon}>
-                    {openIndex === index ? '−' : '+'}
-                  </span>
-                </button>
+          <div className={styles.faqLayout}>
+            
+            {/* Left Column: FAQ List */}
+            <div className={styles.faqList}>
+              {faqs.map((faq, index) => (
                 <div 
-                  className={styles.faqAnswer}
-                  style={{ 
-                    maxHeight: openIndex === index ? '200px' : '0',
-                    padding: openIndex === index ? '0 2rem 2rem' : '0 2rem'
-                  }}
+                  key={index} 
+                  className={`${styles.faqItem} fade-up`}
+                  style={{ animationDelay: `${200 + (index * 50)}ms` }}
                 >
-                  <p>{faq.answer}</p>
+                  <button 
+                    className={styles.faqQuestion} 
+                    onClick={() => toggleAccordion(index)}
+                  >
+                    {faq.question}
+                    <span className={styles.faqIcon}>
+                      {openIndex === index ? '−' : '+'}
+                    </span>
+                  </button>
+                  <div 
+                    className={styles.faqAnswer}
+                    style={{ 
+                      maxHeight: openIndex === index ? '200px' : '0',
+                      padding: openIndex === index ? '0 2rem 2rem' : '0 2rem'
+                    }}
+                  >
+                    <p>{faq.answer}</p>
+                  </div>
                 </div>
+              ))}
+            </div>
+
+            {/* Right Column: Image Section */}
+            <div className={`${styles.imageSection} fade-up delay-200`}>
+              <div className={styles.imagePlaceholder} style={{ background: 'none', border: 'none', height: '300px' }}>
+                <Image src="/Assets/Frequently Asked Questions.png" alt="Frequently Asked Questions" fill style={{objectFit: 'contain'}} />
               </div>
-            ))}
+              <div className={styles.supportCard}>
+                <h3>Still have questions?</h3>
+                <p>Can&apos;t find the answer you&apos;re looking for? Please chat to our friendly team.</p>
+                <a href="/contact" className="btn btn-primary" style={{ width: '100%', marginTop: '0.5rem' }}>Contact Support</a>
+              </div>
+              <div className={styles.supportCard} style={{ marginTop: '1.5rem', background: 'rgba(234, 21, 39, 0.03)', borderColor: 'rgba(234, 21, 39, 0.1)' }}>
+                <h3>Ready to Transform Your Restaurant?</h3>
+                <p>Join thousands of top restaurants running their entire operations seamlessly on OrderBuk.</p>
+                <a href="/contact" className="btn btn-primary" style={{ width: '100%', marginTop: '0.5rem' }}>Book Free Demo</a>
+              </div>
+            </div>
+
           </div>
         </section>
 
-        <CTABanner />
       </main>
 
       <Footer />
